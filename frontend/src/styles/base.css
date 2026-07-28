@@ -1,0 +1,105 @@
+/* ======================================================
+   GLOBAL RESET
+====================================================== */
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Inter",sans-serif;
+
+    background:var(--background);
+    color:var(--text);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+}
+
+#root{
+    min-height:100vh;
+}
+
+/* ======================================================
+   TYPOGRAPHY
+====================================================== */
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,
+input,
+textarea,
+select{
+    font-family:inherit;
+}
+
+/* ======================================================
+   LAYOUT
+====================================================== */
+
+.container{
+    width:min(1180px,92%);
+    margin-inline:auto;
+}
+
+.page{
+    animation:pageFade .45s ease;
+}
+
+/* ======================================================
+   PAGE ANIMATION
+====================================================== */
+
+@keyframes pageFade{
+
+    from{
+        opacity:0;
+        transform:translateY(18px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ======================================================
+   SCROLLBAR
+====================================================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:var(--surface-2);
+}
+
+::-webkit-scrollbar-thumb{
+    background:var(--gradient-accent);
+    border-radius:999px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:var(--primary);
+}
