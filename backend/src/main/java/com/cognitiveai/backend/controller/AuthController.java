@@ -1,5 +1,7 @@
 package com.cognitiveai.backend.controller;
 
+import com.cognitiveai.backend.dto.LoginRequest;
+import com.cognitiveai.backend.dto.LoginResponse;
 import com.cognitiveai.backend.dto.RegisterRequest;
 import com.cognitiveai.backend.dto.RegisterResponse;
 import com.cognitiveai.backend.service.UserService;
@@ -22,6 +24,11 @@ public class AuthController {
 
         return userService.registerUser(request);
 
+    }
+
+    @PostMapping("/login")
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+        return userService.login(request);
     }
 
 }
