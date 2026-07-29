@@ -4,6 +4,7 @@ import com.cognitiveai.backend.dto.LoginRequest;
 import com.cognitiveai.backend.dto.LoginResponse;
 import com.cognitiveai.backend.dto.RegisterRequest;
 import com.cognitiveai.backend.dto.RegisterResponse;
+import com.cognitiveai.backend.entity.Role;
 import com.cognitiveai.backend.entity.User;
 import com.cognitiveai.backend.exception.AuthenticationException;
 import com.cognitiveai.backend.exception.DuplicateResourceException;
@@ -39,6 +40,7 @@ public class UserService {
                 .name(request.getName())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
+                .role(Role.USER)
                 .createdAt(LocalDateTime.now())
                 .build();
 
