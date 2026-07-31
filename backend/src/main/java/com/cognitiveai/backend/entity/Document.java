@@ -20,12 +20,9 @@ public class Document {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private String originalFileName;
+    private String title;
 
-    @Lob
-    @Column(columnDefinition = "LONGTEXT")
-    private String extractedText;
+    private String fileName;
 
     private LocalDateTime uploadedAt;
 
@@ -33,10 +30,11 @@ public class Document {
     @JoinColumn(name = "user_id")
     private User user;
 
-    @OneToMany(
-            mappedBy = "document",
+    @OneToMany(mappedBy = "document",
             cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
+            orphanRemoval = true)
     private List<Flashcard> flashcards = new ArrayList<>();
+
+    @Column(columnDefinition = "LONGTEXT")
+    private String extractedText;
 }
