@@ -1,0 +1,51 @@
+/* ----------  Quick Actions  ---------- */
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.quick-action {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 1.5rem;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  cursor: pointer;
+
+  transition: var(--transition);
+
+  background: transparent;
+  color: inherit;
+}
+
+.quick-action:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.quick-action h3 {
+  margin: 0;
+  color: var(--text);
+}
+
+.quick-action p {
+  margin-top: .3rem;
+  color: var(--text-secondary);
+}
+
+.quick-action svg {
+  color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+}

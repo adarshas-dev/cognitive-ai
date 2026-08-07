@@ -17,7 +17,7 @@ export default function QuestionSlider({
         min="3"
         max="15"
         value={numQuestions}
-        onChange={(e)=>setNumQuestions(parseInt(e.target.value))}
+        onChange={(e) => setNumQuestions(parseInt(e.target.value))}
       />
 
       <div className="slider-value">

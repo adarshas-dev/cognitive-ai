@@ -1,0 +1,397 @@
+/* ======================================================
+   FLASHCARD
+====================================================== */
+
+.flashcard-container {
+  width: 100%;
+  max-width: 900px;
+
+  margin: auto;
+
+  perspective: 1200px;
+}
+
+.flashcard-container:hover {
+  transform: translateY(-6px);
+}
+
+.flashcard-inner {
+  position: relative;
+
+  width: 100%;
+  min-height: 560px;
+
+  transform-style: preserve-3d;
+
+  transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.flashcard-container.is-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 25px;
+
+  padding: 3.5rem;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  border: 1px solid var(--border);
+  border-radius: 32px;
+
+  box-shadow: var(--shadow);
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  overflow: hidden;
+}
+
+.flashcard-front {
+  transform: rotateY(0deg);
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* ======================================================
+   HINT
+====================================================== */
+
+.hint-btn {
+  padding: 12px 24px;
+
+  border: none;
+  border-radius: 999px;
+
+  cursor: pointer;
+
+  background: var(--surface-3);
+
+  color: var(--primary);
+
+  font-weight: 600;
+}
+
+.hint-btn:hover {
+  background: color-mix(in srgb, var(--primary) 15%, var(--surface));
+}
+
+.hint-box {
+  max-width: 500px;
+
+  padding: 18px;
+
+  border-left: 4px solid var(--primary);
+
+  border-radius: 14px;
+
+  background: var(--surface-2);
+
+  color: var(--text);
+
+  line-height: 1.6;
+}
+
+/* ======================================================
+   FLASHCARD LAYOUT
+====================================================== */
+
+.card-top {
+  width: 100%;
+
+  display: flex;
+  justify-content: flex-start;
+}
+
+.card-content {
+  flex: 1;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow-y: auto;
+
+  padding: 20px;
+}
+
+.card-title {
+  width: 100%;
+  max-width: 90%;
+  margin: auto;
+
+  font-size: 2rem;
+  line-height: 1.6;
+
+  text-align: center;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-bottom {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 16px;
+}
+
+/* ======================================================
+   CARD CONTENT
+====================================================== */
+
+.card-badge {
+  padding: 10px 22px;
+
+  border-radius: 999px;
+
+  background: var(--gradient-accent);
+
+  color: var(--text-inverse);
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* .card-title{
+
+    flex:1;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    width:100%;
+    max-width:90%;
+
+    padding:0 10px;
+
+    font-size:2.5rem;
+    font-weight:700;
+
+    line-height:1.4;
+
+    text-align:center;
+
+    color:var(--text);
+
+    overflow-wrap:break-word;
+    word-break:break-word;
+    white-space:pre-wrap;
+
+    overflow-y:auto;
+    max-height:280px;
+
+    scrollbar-width:thin;
+
+} */
+
+.card-title::-webkit-scrollbar {
+  width: 6px;
+}
+
+.card-title::-webkit-scrollbar-thumb {
+  background: var(--primary);
+
+  border-radius: 10px;
+}
+
+/* ---------- Answer Badge ---------- */
+
+.card-badge.answer {
+  background: linear-gradient(
+    90deg,
+    var(--success),
+    color-mix(in srgb, var(--success) 70%, black)
+  );
+}
+
+/* ---------- Flip Text ---------- */
+
+.flip-text {
+  margin: 0;
+
+  color: var(--text-muted);
+
+  font-size: 0.95rem;
+}
+
+/* ======================================================
+   NAVIGATION
+====================================================== */
+
+.card-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 20px;
+
+  margin: 30px 0;
+
+  flex-wrap: wrap;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 28px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  cursor: pointer;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow: var(--shadow);
+}
+
+.nav-button.primary {
+  background: var(--gradient-accent);
+
+  color: var(--text-inverse);
+}
+
+.nav-button:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+/* ======================================================
+   ANSWER INPUT
+====================================================== */
+
+.answer-input {
+  width: 100%;
+
+  padding: 18px 22px;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  box-shadow: var(--shadow-sm);
+
+  font-size: 17px;
+}
+
+.answer-input::placeholder {
+  color: var(--text-muted);
+}
+
+.answer-input:focus {
+  outline: none;
+
+  border-color: var(--primary);
+
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+/* ======================================================
+   CHECK BUTTON
+====================================================== */
+
+.check-btn {
+  width: 100%;
+
+  margin-top: 18px;
+
+  padding: 18px;
+
+  border: none;
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  background: var(--gradient-accent);
+
+  color: var(--text-inverse);
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.check-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow: var(--shadow-lg);
+}
+
+/* ======================================================
+   FEEDBACK
+====================================================== */
+
+.feedback-box {
+  margin-top: 20px;
+
+  padding: 18px;
+
+  border-radius: 18px;
+
+  font-weight: 600;
+
+  animation: fade 0.3s;
+}
+
+.feedback-success {
+  background: color-mix(in srgb, var(--success) 15%, var(--surface));
+
+  color: var(--success);
+}
+
+.feedback-error {
+  background: color-mix(in srgb, var(--danger) 15%, var(--surface));
+
+  color: var(--danger);
+}
+
+.feedback-partial {
+  background: color-mix(in srgb, var(--warning) 15%, var(--surface));
+
+  color: var(--warning);
+}
+
+.feedback-text{
+    margin: 1rem 0;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}

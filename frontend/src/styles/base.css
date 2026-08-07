@@ -22,7 +22,12 @@ html{
 }
 
 body{
-    font-family:"Inter",sans-serif;
+     font-family:"Inter",sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    text-rendering: optimizeLegibility;
 
     background:var(--background);
     color:var(--text);
@@ -102,4 +107,88 @@ select{
 
 ::-webkit-scrollbar-thumb:hover{
     background:var(--primary);
+}
+
+/* ======================================================
+   COMMON COMPONENTS
+====================================================== */
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 28px;
+}
+
+/* Decoration */
+.background-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  opacity: 0.45;
+}
+
+.blob-1 {
+  width: 350px;
+  height: 350px;
+  background: #8b5cf6;
+  top: 120px;
+  left: -120px;
+}
+
+.blob-2 {
+  width: 300px;
+  height: 300px;
+  background: #60a5fa;
+  bottom: 120px;
+  right: 10px;
+}
+
+/* .blob-3 {
+  width: 220px;
+  height: 220px;
+  background: #c084fc;
+  top: 120%;
+  left: 50%;
+} */
+
+@keyframes blobFloat {
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+
+  50% {
+    transform: translateY(-25px) scale(1.05);
+  }
+
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.blob-1 {
+  animation: blobFloat 12s ease-in-out infinite;
+}
+
+.blob-2 {
+  animation: blobFloat 15s ease-in-out infinite reverse;
+}
+
+/* .blob-3 {
+  animation: blobFloat 18s ease-in-out infinite;
+} */
+
+.dot-grid {
+  position: absolute;
+
+  width: 90px;
+  height: 90px;
+
+  background-image: radial-gradient(#d8b4fe 2px, transparent 2px);
+
+  background-size: 16px 16px;
+
+  opacity: 0.35;
 }

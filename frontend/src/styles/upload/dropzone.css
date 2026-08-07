@@ -1,0 +1,90 @@
+/* ======================================================
+   UPLOAD DROP ZONE
+====================================================== */
+
+.drop-zone {
+  min-height: 330px;
+
+  padding: 90px 40px;
+
+  border: 2px dashed var(--border);
+
+  border-radius: 28px;
+
+  background: var(--surface);
+
+  cursor: pointer;
+
+  transition: all 0.35s ease;
+
+  text-align: center;
+
+  margin-bottom: 35px;
+}
+
+.drop-zone:hover {
+  border-color: var(--primary);
+
+  transform: translateY(-8px);
+
+  box-shadow: var(--shadow-lg);
+}
+
+.drop-zone.dragging {
+  border-color: var(--accent);
+
+  background: var(--surface-3);
+}
+
+/* ---------- Upload Icon ---------- */
+
+.upload-icon {
+  width: 90px;
+  height: 90px;
+
+  margin: auto;
+  margin-bottom: 25px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+
+  background: var(--gradient-accent);
+
+  color: var(--text-inverse);
+}
+
+.upload-icon.success {
+  background: linear-gradient(
+    135deg,
+    var(--success),
+    color-mix(in srgb, var(--success) 75%, black)
+  );
+}
+
+/* ---------- Upload Text ---------- */
+
+.drop-zone h3 {
+  margin-bottom: 10px;
+
+  font-size: 28px;
+  font-weight: 700;
+
+  color: var(--text);
+}
+
+.drop-zone p {
+  margin-bottom: 12px;
+
+  font-size: 17px;
+
+  color: var(--text-secondary);
+}
+
+.drop-zone small {
+  font-size: 15px;
+
+  color: var(--text-muted);
+}

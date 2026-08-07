@@ -1,0 +1,285 @@
+/* ===================================================
+   AUTH LAYOUT
+=================================================== */
+
+.auth-page{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    width:100%;
+
+    padding:2rem 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 560px;
+
+  padding: 3.5rem;
+
+  text-align: center;
+}
+
+/* ===================================================
+   LOGO
+=================================================== */
+
+.auth-logo {
+  width: 90px;
+  height: 90px;
+
+  margin: 0 auto 2rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+
+  background: var(--gradient-accent);
+
+  color: white;
+
+  box-shadow: var(--shadow);
+}
+
+/* ===================================================
+   TITLES
+=================================================== */
+
+.auth-title {
+  margin-bottom: .5rem;
+
+  font-size: 3rem;
+  font-weight: 800;
+
+  color: var(--text);
+}
+
+.auth-subtitle {
+  margin-bottom: 2.5rem;
+
+  color: var(--text-secondary);
+
+  font-size: 1.05rem;
+}
+
+/* ===================================================
+   FORM
+=================================================== */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* ===================================================
+   INPUT
+=================================================== */
+
+.auth-input {
+  width: 100%;
+  height: 58px;
+
+  padding: 0 18px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  font-size: 1rem;
+
+  transition: var(--transition);
+}
+
+.auth-input::placeholder {
+  color: var(--text-muted);
+}
+
+.auth-input:focus {
+  outline: none;
+
+  border-color: var(--primary);
+
+  box-shadow:
+      0 0 0 4px
+      color-mix(in srgb,var(--primary) 14%,transparent);
+}
+
+/* ==========================================
+   AUTH LAYOUT
+========================================== */
+
+.auth-layout{
+
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.auth-brand{
+
+    display:flex;
+    justify-content:center;
+
+    padding:2rem 0 1rem;
+
+}
+
+.auth-brand-link{
+
+    display:flex;
+    align-items:center;
+
+    gap:1rem;
+
+    text-decoration:none;
+
+}
+
+.auth-brand h2{
+
+    font-size:2.2rem;
+    font-weight:800;
+
+    color:var(--text);
+
+}
+
+.auth-brand span{
+
+    background:var(--gradient-accent);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+}
+
+.auth-brand p{
+
+    color:var(--text-secondary);
+
+    margin-top:.2rem;
+
+}
+
+.auth-content{
+
+    flex:1;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding-bottom:3rem;
+
+}
+
+/* ===================================================
+   PASSWORD
+=================================================== */
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .auth-input {
+  padding-right: 56px;
+}
+
+.password-toggle {
+  position: absolute;
+
+  top: 50%;
+  right: 16px;
+
+  transform: translateY(-50%);
+
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  background: transparent;
+
+  color: var(--text-secondary);
+
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--primary);
+}
+
+/* ===================================================
+   BUTTON
+=================================================== */
+
+.auth-button {
+  margin-top: .5rem;
+}
+
+/* ===================================================
+   ERROR
+=================================================== */
+
+.error-message {
+  color: var(--danger);
+
+  font-size: .95rem;
+
+  text-align: left;
+}
+
+/* ===================================================
+   FOOTER
+=================================================== */
+
+.auth-footer {
+  margin-top: 2rem;
+
+  color: var(--text-secondary);
+
+  font-size: .95rem;
+}
+
+.auth-footer a {
+  color: var(--primary);
+
+  font-weight: 600;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===================================================
+   RESPONSIVE
+=================================================== */
+
+@media (max-width:640px) {
+
+  .auth-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .auth-title {
+    font-size: 2.3rem;
+  }
+
+  .auth-logo {
+    width: 72px;
+    height: 72px;
+  }
+
+}

@@ -1,0 +1,323 @@
+/* ==========================================
+   LOGIN MODAL
+========================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 1.5rem;
+
+  background:
+    radial-gradient(circle at top, rgba(88, 2, 236, 0.322), transparent 35%),
+    rgba(0, 72, 240, 0);
+
+  backdrop-filter: blur(14px);
+
+  z-index: 9999;
+}
+
+.modal-card {
+  position: relative;
+
+  width: 100%;
+  max-width: 500px;
+
+  padding: 2.25rem;
+
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 30px;
+
+  box-shadow:
+    0 25px 60px rgba(15,23,42,.35),
+    inset 0 1px 0 rgba(255,255,255,.12);
+
+  animation: popIn .25s ease;
+}
+
+/* ==========================================
+   Close Button
+========================================== */
+
+.modal-close {
+  position: absolute;
+
+  top: 18px;
+  right: 18px;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  background: var(--primary);
+
+  color: var(--text);
+
+  transition: .25s;
+}
+
+.modal-close:hover {
+
+  background: rgba(202, 13, 13, 0.24);
+
+  color: rgba(205, 13, 13, 0.936);
+
+  transform: rotate(90deg);
+}
+
+/* ==========================================
+   Header
+========================================== */
+
+.modal-header{
+    text-align:center;
+    margin-bottom:1.5rem;
+}
+
+.auth-logo{
+
+    width:72px;
+    height:72px;
+
+    margin:0 auto 1.25rem;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:var(--gradient-accent);
+
+    color:white;
+
+    box-shadow:0 0 35px rgba(124,58,237,.45);
+
+}
+
+.auth-header h1{
+
+    font-size:3rem;
+
+    line-height:1.05;
+
+    margin-bottom:.5rem;
+
+}
+
+.auth-header p{
+
+    color:var(--text-secondary);
+
+    font-size:1rem;
+
+}
+
+.auth-header h1 span{
+
+    background:var(--gradient-accent);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+}
+
+/* ==========================================
+   Divider
+========================================== */
+
+.modal-divider{
+
+    display:flex;
+    align-items:center;
+
+    gap:1rem;
+
+    margin:1.4rem 0;
+
+}
+
+.modal-divider::before,
+.modal-divider::after{
+
+    content:"";
+
+    flex:1;
+
+    height:1px;
+
+    background:var(--border);
+
+}
+
+.modal-divider span{
+
+    color:var(--text-secondary);
+
+    font-size:.9rem;
+
+}
+
+/* ==========================================
+   Footer
+========================================== */
+
+.auth-footer{
+
+    text-align:center;
+
+    margin-bottom:1.5rem;
+
+}
+
+.auth-footer a{
+
+    color:var(--primary);
+
+    font-weight:600;
+
+}
+
+/* ==========================================
+   Benefits
+========================================== */
+
+.modal-benefits{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:.8rem;
+
+}
+
+.benefit-item{
+
+    padding:1rem;
+
+    text-align:center;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.benefit-icon{
+
+    width:42px;
+    height:42px;
+
+    margin:0 auto .8rem;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:12px;
+
+    background:rgba(124,58,237,.15);
+
+    color:var(--primary);
+
+}
+
+.benefit-item h4{
+
+    font-size:.95rem;
+
+    margin-bottom:.35rem;
+
+}
+
+.benefit-item p{
+
+    font-size:.75rem;
+
+    color:var(--text-secondary);
+
+    line-height:1.4;
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media (max-width: 600px) {
+
+  .modal-overlay {
+    padding: 1rem;
+  }
+
+  .modal-card {
+    padding: 1.5rem;
+    border-radius: 24px;
+  }
+
+  .modal-card .auth-logo {
+    width: 64px;
+    height: 64px;
+
+    margin-bottom: 1rem;
+  }
+
+  .modal-card .auth-title {
+    font-size: 2rem;
+  }
+
+  .modal-card .auth-subtitle {
+    font-size: .95rem;
+  }
+
+}
+
+/* Modal Header */
+
+.modal-card .auth-title{
+    font-size:3rem;
+    line-height:1.05;
+    margin-bottom:.4rem;
+}
+
+.modal-card .auth-subtitle{
+    margin-bottom:1.5rem;
+}
+
+.modal-card .auth-logo{
+    width:72px;
+    height:72px;
+    margin-bottom:1.25rem;
+}
+
+.modal-card .auth-form{
+    gap:1rem;
+}
+
+.modal-card .auth-input{
+    height:54px;
+}
+
+.modal-card .auth-button{
+    height:56px;
+    margin-top:.25rem;
+}

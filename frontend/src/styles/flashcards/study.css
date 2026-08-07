@@ -1,0 +1,135 @@
+/* ======================================================
+   STUDY HEADER
+====================================================== */
+
+.study-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 24px;
+
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto 28px;
+}
+
+.study-icon {
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 22px;
+
+  background: var(--gradient-accent);
+
+  color: var(--text-inverse);
+
+  font-size: 34px;
+
+  box-shadow: var(--shadow);
+}
+
+.study-header h1 {
+  margin: 0;
+
+  color: var(--text);
+
+  font-size: 3rem;
+  font-weight: 800;
+}
+
+.study-header p {
+  margin-top: 8px;
+
+  color: var(--text-secondary);
+
+  font-size: 1.25rem;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+
+  .study-header h1 {
+    font-size: 2.4rem;
+  }
+
+  .flashcard-inner {
+    min-height: 500px;
+  }
+
+  .card-title {
+    font-size: 1.8rem;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .study-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .study-header h1 {
+    font-size: 2rem;
+  }
+
+  .study-header p {
+    font-size: 1rem;
+  }
+
+  .flashcard-face {
+    padding: 2rem;
+  }
+
+  .flashcard-inner {
+    min-height: 480px;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+  }
+
+  .card-navigation {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .flashcard-face {
+    padding: 1.3rem;
+  }
+
+  .flashcard-inner {
+    min-height: 420px;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .study-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .progress-card {
+    padding: 20px;
+  }
+
+}

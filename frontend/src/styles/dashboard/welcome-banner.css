@@ -1,0 +1,155 @@
+/* ---------- Welcome Banner ---------- */
+
+.welcome-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 2rem;
+  margin-bottom: 2rem;
+
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+}
+
+.welcome-content {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.welcome-icon {
+  width: 72px;
+  height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 20px;
+
+  background: var(--gradient-accent);
+
+  color: #fff;
+
+  box-shadow: 0 10px 28px rgba(124, 58, 237, .28);
+}
+
+.welcome-icon svg{
+    width:34px;
+    height:34px;
+}
+
+.welcome-sparkle{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:var(--primary);
+
+    opacity:.9;
+}
+
+.welcome-sparkle svg{
+    width:34px;
+    height:34px;
+}
+
+.welcome-banner h1 {
+  color: var(--text);
+  margin-bottom: .5rem;
+}
+
+.welcome-banner h1 span {
+  color: var(--primary);
+}
+
+.welcome-banner p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.welcome-sparkle {
+  color: var(--primary);
+  opacity: .85;
+}
+
+@media (max-width:640px){
+
+    .welcome-banner{
+
+        padding:1.4rem;
+
+        align-items:flex-start;
+    }
+
+    .welcome-content{
+
+        width:100%;
+
+        display:flex;
+        align-items:flex-start;
+
+        gap:1rem;
+    }
+
+    .welcome-icon{
+
+        width:58px;
+        height:58px;
+
+        border-radius:18px;
+    }
+
+    .welcome-icon svg{
+
+        width:28px;
+        height:28px;
+
+    }
+
+    .welcome-text{
+
+        flex:1;
+
+    }
+
+    .welcome-banner h1{
+
+        font-size:2rem;
+
+        line-height:1.15;
+
+        margin-bottom:.45rem;
+
+    }
+
+    .welcome-banner p{
+
+        font-size:.95rem;
+
+        line-height:1.55;
+
+    }
+
+    .welcome-sparkle{
+
+        margin-left:.75rem;
+        margin-top:.25rem;
+
+    }
+
+    .welcome-sparkle svg{
+
+        width:28px;
+        height:28px;
+
+    }
+
+}

@@ -12,9 +12,10 @@ export default function FeatureCard({
         {icon}
       </div>
 
-      <h3>{title}</h3>
-
-      <p>{text}</p>
+      <div className="feature-content">
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </div>
 
     </div>
   );

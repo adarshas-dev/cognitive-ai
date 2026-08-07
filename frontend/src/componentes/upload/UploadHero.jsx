@@ -36,10 +36,10 @@ export default function UploadHero() {
       </div>
 
       {/* Badge */}
-      <div className="hero-badge">
+      {/* <div className="hero-badge">
         <Sparkles size={16} />
         Smart Learning Starts Here
-      </div>
+      </div> */}
 
       {/* Heading */}
       <h1>
