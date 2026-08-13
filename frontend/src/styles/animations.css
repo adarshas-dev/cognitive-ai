@@ -186,28 +186,6 @@
 
 }
 
-/* ======================================================
-   DOT GRID
-====================================================== */
-
-.dot-grid{
-
-    position:absolute;
-
-    width:90px;
-    height:90px;
-
-    background-image:
-        radial-gradient(
-            color-mix(in srgb,var(--secondary) 45%,transparent) 2px,
-            transparent 2px
-        );
-
-    background-size:16px 16px;
-
-    opacity:.35;
-
-}
 
 /* ======================================================
    HERO ANIMATION

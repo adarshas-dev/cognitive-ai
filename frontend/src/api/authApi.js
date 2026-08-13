@@ -5,3 +5,6 @@ export const login = (data) =>
 
 export const register = (data) =>
   api.post("/auth/register", data);
+
+export const verifyOtp = (data) =>
+  api.post("/auth/verify-otp", data);

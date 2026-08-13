@@ -3,111 +3,160 @@
 ====================================================== */
 
 .features {
-  display: grid;
+    width: 100%;
 
-  grid-template-columns: repeat(3, 1fr);
+    display: grid;
 
-  gap: 22px;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
 
-  margin-top: 45px;
+    gap: 22px;
+
+    margin-top: 45px;
 }
+
+
+/* ======================================================
+   FEATURE CARD
+====================================================== */
 
 .feature-card {
-  padding: 28px;
+    width: 100%;
 
-  background: var(--surface);
+    min-width: 0;
 
-  border: 1px solid var(--border);
+    box-sizing: border-box;
 
-  border-radius: 22px;
+    padding: 28px;
 
-  text-align: center;
+    background: var(--surface);
 
-  box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+
+    border-radius: 22px;
+
+    text-align: center;
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
+
 
 .feature-card:hover {
-  transform: translateY(-5px);
+    transform: translateY(-5px);
 
-  box-shadow: var(--shadow);
+    box-shadow: var(--shadow);
 }
+
+
+/* ======================================================
+   FEATURE ICON
+====================================================== */
 
 .feature-icon {
-  width: 60px;
-  height: 60px;
+    width: 60px;
+    height: 60px;
 
-  margin: 0 auto 18px;
+    margin: 0 auto 18px;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    display: flex;
 
-  border-radius: 18px;
+    justify-content: center;
+    align-items: center;
 
-  background: linear-gradient(
-    135deg,
-    var(--surface-3),
-    color-mix(in srgb, var(--accent) 15%, var(--surface))
-  );
+    flex-shrink: 0;
 
-  color: var(--primary);
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--surface-3),
+            color-mix(
+                in srgb,
+                var(--accent) 15%,
+                var(--surface)
+            )
+        );
+
+    color: var(--primary);
 }
 
+
+/* ======================================================
+   FEATURE TEXT
+====================================================== */
+
 .feature-card h3 {
-  margin-bottom: 10px;
+    margin: 0 0 10px;
 
-  font-size: 20px;
+    font-size: 20px;
 
-  color: var(--text);
+    color: var(--text);
 }
 
 .feature-card p {
-  color: var(--text-secondary);
+    margin: 0;
 
-  line-height: 1.6;
+    color: var(--text-secondary);
+
+    line-height: 1.6;
 }
 
 
-@media (max-width:640px){
+/* ======================================================
+   RESPONSIVE
+====================================================== */
 
-    .features{
-        grid-template-columns:1fr;
-        gap:1rem;
+@media (max-width: 768px) {
+
+    .features {
+        grid-template-columns: 1fr;
+
+        gap: 1rem;
+
+        margin-top: 35px;
     }
 
-    .feature-card{
-        display:flex;
-        align-items:center;
-        gap:1rem;
+    .feature-card {
+        display: flex;
 
-        padding:1.25rem;
+        align-items: center;
 
-        text-align:left;
+        gap: 1rem;
+
+        padding: 1.25rem;
+
+        text-align: left;
     }
 
-    .feature-icon{
-        width:56px;
-        height:56px;
+    .feature-icon {
+        width: 56px;
+        height: 56px;
 
-        margin:0;
+        margin: 0;
 
-        flex-shrink:0;
+        flex-shrink: 0;
     }
 
-    .feature-content{
-        flex:1;
+    .feature-content {
+        flex: 1;
+
+        min-width: 0;
     }
 
-    .feature-content h3{
-        margin-bottom:.25rem;
+    .feature-content h3 {
+        margin-bottom: 0.25rem;
 
-        font-size:1rem;
+        font-size: 1rem;
     }
 
-    .feature-content p{
-        font-size:.9rem;
+    .feature-content p {
+        font-size: 0.9rem;
 
-        line-height:1.5;
+        line-height: 1.5;
     }
-
 }

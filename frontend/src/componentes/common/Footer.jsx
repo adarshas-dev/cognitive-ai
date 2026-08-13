@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-brand">
-        <h3>Cognitive <span>AI</span></h3>
+        <h3>Cog<span>in</span></h3>
         <p>AI-Powered Flashcard Generation</p>
       </div>
 
@@ -15,11 +15,11 @@ export default function Footer() {
       </div> */}
 
       <p className="footer-copy">
-        © 2026 Cognitive AI. All rights reserved.
+        © 2026 Cogin. All rights reserved.
       </p>
       {/* <p className="footer-copy">
         © 2026 Cognitive AI
-Designed & Developed by Anna Saraphin M
+Designed & Developed by Adarsh AS
       </p> */}
     </footer>
   );

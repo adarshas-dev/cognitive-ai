@@ -1,0 +1,63 @@
+/* ==========================================
+   OTP VERIFICATION
+========================================== */
+
+.otp-input-wrapper {
+    width: 100%;
+}
+
+.otp-input {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5rem;
+    padding-left: 1rem;
+}
+
+.otp-input::placeholder {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: normal;
+}
+
+.success-message {
+    width: 100%;
+    padding: 0.9rem 1rem;
+
+    border-radius: 10px;
+
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+
+    color: #22c55e;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    text-align: center;
+}
+
+.otp-back-button {
+    border: none;
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    padding: 0.5rem;
+
+    transition: var(--transition);
+}
+
+.otp-back-button:hover {
+    color: var(--primary);
+}
+
+.otp-back-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

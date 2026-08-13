@@ -4,6 +4,7 @@ import DocumentCard from "./DocumentCard";
 import { Search } from "lucide-react";
 
 export default function RecentDocuments() {
+
   const [documents, setDocuments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -24,8 +25,9 @@ export default function RecentDocuments() {
   }
 
   async function handleDelete(id) {
+
     const confirmed = window.confirm(
-      "Are you sure you want to delete this document?",
+      "Are you sure you want to delete this document?"
     );
 
     if (!confirmed) return;
@@ -33,7 +35,10 @@ export default function RecentDocuments() {
     try {
       await deleteDocument(id);
 
-      setDocuments((prev) => prev.filter((doc) => doc.id !== id));
+      setDocuments((prev) =>
+        prev.filter((doc) => doc.id !== id)
+      );
+
     } catch (err) {
       console.error(err);
       alert("Failed to delete document.");
@@ -42,59 +47,97 @@ export default function RecentDocuments() {
 
   if (loading) {
     return (
-      <section>
-        <h2>My Documents</h2>
-        <p>Loading...</p>
+      <section className="documents-section">
+        <div className="documents-loading">
+          Loading documents...
+        </div>
       </section>
     );
   }
 
   const filteredDocuments = documents.filter((doc) =>
-    doc.fileName.toLowerCase().includes(search.toLowerCase()),
+    doc.fileName
+      .toLowerCase()
+      .includes(search.toLowerCase())
   );
 
   return (
     <section className="documents-section">
+
+      {/* ==================================================
+          SECTION HEADER
+      ================================================== */}
+
       <div className="documents-header">
 
-    <div>
-      <h2>Documents</h2>
+        <div className="documents-section-title">
 
-      <p>
-        {filteredDocuments.length} documents available
-      </p>
-    </div>
+          <h2>Uploaded Documents</h2>
 
-    <div className="search-box">
+          <span className="documents-count">
+            {filteredDocuments.length}{" "}
+            {filteredDocuments.length === 1
+              ? "document"
+              : "documents"}
+          </span>
 
-      <Search size={18}/>
+        </div>
 
-      <input
-        type="text"
-        placeholder="Search documents..."
-        value={search}
-        onChange={(e)=>setSearch(e.target.value)}
-      />
 
-    </div>
+        {/* ==================================================
+            SEARCH
+        ================================================== */}
 
-  </div>
+        <div className="search-box">
 
-      {loading ? (
-        <p>Loading...</p>
-      ) : filteredDocuments.length === 0 ? (
+          <Search size={18} />
+
+          <input
+            type="text"
+            placeholder="Search documents..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+
+        </div>
+
+      </div>
+
+
+      {/* ==================================================
+          DOCUMENT LIST
+      ================================================== */}
+
+      {filteredDocuments.length === 0 ? (
+
         <div className="empty-state glass">
+
           <h3>No matching documents</h3>
 
-          <p>Try another search or upload a new document.</p>
+          <p>
+            Try another search or upload a new document.
+          </p>
+
         </div>
+
       ) : (
+
         <div className="documents-grid">
+
           {filteredDocuments.map((doc) => (
-            <DocumentCard key={doc.id} document={doc} onDelete={handleDelete} />
+
+            <DocumentCard
+              key={doc.id}
+              document={doc}
+              onDelete={handleDelete}
+            />
+
           ))}
+
         </div>
+
       )}
+
     </section>
   );
 }

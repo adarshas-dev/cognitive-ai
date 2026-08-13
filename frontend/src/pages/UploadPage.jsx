@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ShieldCheck, BrainCircuit, Zap } from "lucide-react";
+import { jwtDecode } from "jwt-decode";
 
 import UploadHero from "../componentes/upload/UploadHero";
 import UploadDropZone from "../componentes/upload/UploadDropZone";
@@ -86,7 +87,19 @@ export default function UploadPage() {
 
     if (!file) return;
 
-    if (!isAuthenticated) {
+    const token = localStorage.getItem("token");
+
+    const isExpired = (() => {
+      try {
+        const decoded = jwtDecode(token);
+        return decoded.exp * 1000 < Date.now();
+      } catch {
+        return true;
+      }
+    })();
+
+    if (!token || isExpired) {
+      localStorage.removeItem("token");
       setShowLogin(true);
       return;
     }
@@ -121,7 +134,7 @@ export default function UploadPage() {
           )}
 
           <div style={{ marginTop: "2rem" }}>
-            <div className="settings">
+            <div className="questionNumber">
               <QuestionSlider
                 numQuestions={numQuestions}
                 setNumQuestions={setNumQuestions}

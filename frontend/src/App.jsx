@@ -27,6 +27,7 @@ import PublicLayout from "./layout/PublicLayout";
 import AuthLayout from "./layout/AuthLayout";
 import ProfilePage from "./pages/ProfilePage";
 import SettingsPage from "./pages/SettingsPage";
+import VerifyEmailPage from "./pages/VerifyEmailPage";
 
 function App() {
   return (
@@ -63,6 +64,8 @@ function App() {
             }
           />
         </Route>
+
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
 
         {/* ==========================
        APPLICATION

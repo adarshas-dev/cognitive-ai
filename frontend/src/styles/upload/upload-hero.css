@@ -129,7 +129,7 @@
 }
 
 .card2 {
-  top: 80px;
+  top: 20px;
   right: 20px;
 }
 
@@ -217,7 +217,7 @@
     display: none;
   }
 
-  .settings,
+  .questionNumber,
   .features {
     grid-template-columns: 1fr;
   }

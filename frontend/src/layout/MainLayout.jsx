@@ -10,9 +10,9 @@ export default function MainLayout() {
       <div className="background-blob blob-1"></div>
       <div className="background-blob blob-2"></div>
       <div className="background-blob blob-3"></div>
-
+{/* 
       <div className="dot-grid dots-left"></div>
-      <div className="dot-grid dots-right"></div>
+      <div className="dot-grid dots-right"></div> */}
 
       <div className="app-layout">
       <Navbar />

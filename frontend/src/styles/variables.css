@@ -4,7 +4,7 @@
 
 :root {
   /* Brand Colors */
-  --primary: #6c63ff;
+  --primary: #726aff;
   --primary-hover: #5b54f4;
 
   --secondary: #8b5cf6;
@@ -93,32 +93,3 @@ body.dark {
   --glass: rgba(30, 41, 59, 0.78);
 }
 
-/* ==========================================
-   PURPLE THEME
-========================================== */
-
-body.purple {
-  --background: #f5f3ff;
-
-  --surface: #ffffff;
-  --surface-2: #f8f6ff;
-  --surface-3: #eee8ff;
-
-  --card: #ffffff;
-  --card-hover: #faf8ff;
-
-  --text: #312e81;
-  --text-secondary: #6d28d9;
-  --text-muted: #8b5cf6;
-  --text-inverse: #ffffff;
-
-  --border: #ddd6fe;
-  --border-hover: #c4b5fd;
-
-  --primary: #7c3aed;
-  --primary-hover: #6d28d9;
-
-  --shadow: 0 20px 50px rgba(124, 58, 237, 0.18);
-
-  --glass: rgba(255, 255, 255, 0.78);
-}

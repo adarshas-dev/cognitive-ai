@@ -5,6 +5,7 @@ import { data, useNavigate, useParams } from "react-router-dom";
 import ProgressBar from "../componentes/flashcard/ProgressBar";
 import { getFlashcards } from "../api/flashcardApi";
 import { evaluateAnswer } from "../api/quizApi";
+import QuizResult from "../componentes/quiz/QuizResult";
 
 export default function QuizPage() {
   const { documentId } = useParams();
@@ -21,6 +22,8 @@ export default function QuizPage() {
   const [score, setScore] = useState(0);
   const [feedback, setFeedback] = useState("");
   const [evaluating, setEvaluating] = useState(false);
+  const [userAnswers, setUserAnswers] = useState([]);
+  const [evaluationResults, setEvaluationResults] = useState([]);
 
   useEffect(() => {
     if (!documentId) {
@@ -77,41 +80,38 @@ export default function QuizPage() {
 
   if (currentIndex >= flashcards.length) {
     return (
-      <div className="quiz-result animate-fade-in">
-        <div className="result-icon">🏆</div>
-
-        <h1>Quiz Complete!</h1>
-
-        <p className="result-score">Your Score</p>
-
-        <h2>
-          {score} / {flashcards.length}
-        </h2>
-
-        <button
-          className="btn btn-primary"
-          onClick={() => {
-            setCurrentIndex(0);
-            setScore(0);
-          }}
-        >
-          Restart Quiz
-        </button>
-      </div>
+      <QuizResult
+        score={score}
+        total={flashcards.length}
+        flashcards={flashcards}
+        userAnswers={userAnswers}
+        evaluationResults={evaluationResults}
+        onRestart={() => {
+          setCurrentIndex(0);
+          setScore(0);
+          setUserAnswers([]);
+          setEvaluationResults([]);
+        }}
+        onReview={() => navigate(`/study/${documentId}`)}
+        onExit={() => navigate("/documents")}
+      />
     );
   }
 
   const card = flashcards[currentIndex];
 
   const handleSubmit = async () => {
-    if (!userAnswer.trim() || isSubmitted) return;
+    if (!userAnswer.trim() || isSubmitted || evaluating) return;
+
+    const currentCard = flashcards[currentIndex]; // ✅ freeze card
+    const answer = userAnswer; // ✅ freeze answer
 
     try {
       setEvaluating(true);
 
       const res = await evaluateAnswer({
-        flashcardId: card.id,
-        userAnswer,
+        flashcardId: currentCard.id,
+        userAnswer: answer,
       });
 
       const data = res.data;
@@ -119,6 +119,27 @@ export default function QuizPage() {
       setIsSubmitted(true);
       setAnswerStatus(data.status.toLowerCase());
       setFeedback(data.feedback);
+
+      // store answer
+      setUserAnswers((prev) => {
+        const updated = [...prev];
+        updated[currentIndex] = answer;
+        return updated;
+      });
+
+      //store ai evaluation
+      setEvaluationResults((prev) => {
+        const updated = [...prev];
+
+        updated[currentIndex] = {
+          status: data.status.toUpperCase(),
+          score: data.score,
+          feedback: data.feedback,
+          correctAnswer: data.correctAnswer || currentCard.answer,
+        };
+
+        return updated;
+      });
 
       if (data.score >= 7) {
         setScore((prev) => prev + 1);
@@ -149,7 +170,7 @@ export default function QuizPage() {
           </div>
         </div>
 
-        <ProgressBar current={currentIndex} total={flashcards.length} />
+        <ProgressBar current={currentIndex + 1} total={flashcards.length} />
 
         <div className="quiz-card">
           <div className="card-badge">QUESTION</div>
@@ -168,8 +189,12 @@ export default function QuizPage() {
           />
 
           {!isSubmitted && (
-            <button className="quiz-submit-btn" onClick={handleSubmit}>
-              Submit Answer
+            <button
+              className="quiz-submit-btn"
+              onClick={handleSubmit}
+              disabled={evaluating}
+            >
+              {evaluating ? "Checking your answer..." : "Submit Answer"}
             </button>
           )}
 
@@ -187,8 +212,8 @@ export default function QuizPage() {
                 {answerStatus === "correct"
                   ? "🎉 Correct!"
                   : answerStatus === "partial"
-                    ? "🟡 Partially Correct"
-                    : "❌ Incorrect"}
+                    ? "Partially Correct"
+                    : "Incorrect"}
               </h3>
 
               <p className="feedback-text">{feedback}</p>

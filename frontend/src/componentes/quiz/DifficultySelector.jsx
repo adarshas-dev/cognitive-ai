@@ -7,9 +7,9 @@ export default function DifficultySelector({
 
     return(
 
-        <div className="setting-card">
+        <div className="questionNumber-card">
 
-            <div className="setting-title">
+            <div className="questionNumber-title">
                 Difficulty
             </div>
 

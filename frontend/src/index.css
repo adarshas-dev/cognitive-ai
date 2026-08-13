@@ -9,6 +9,7 @@
 @import "./styles/components/footer.css";
 @import "./styles/components/loading.css";
 @import "./styles/components/layout.css";
+@import "./styles/components/logo.css";
 
 @import "./styles/dashboard/dashboard.css";
 @import "./styles/dashboard/stats.css";
@@ -16,6 +17,7 @@
 @import "./styles/dashboard/quick-actions.css";
 @import "./styles/dashboard/documents.css";
 @import "./styles/dashboard/profile.css";
+@import "./styles/dashboard/settingsPage.css";
 
 @import "./styles/upload/generate-btn.css";
 @import "./styles/upload/upload-hero.css";
@@ -28,6 +30,8 @@
 @import "./styles/flashcards/progress.css";
 
 @import "./styles/quiz/quiz.css";
+@import "./styles/quiz/quiz-result.css";
 
 @import "./styles/auth/auth.css";
 @import "./styles/auth/modal.css";
+@import "./styles/auth/verification.css";

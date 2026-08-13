@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import logo from "../../assets/cogin-logo.png";
 
 import {
   Brain,
@@ -19,6 +20,10 @@ import {
   CloudBackup,
   CloudUpload,
   Book,
+  LayoutDashboard,
+  FileText,
+  DownloadCloudIcon,
+  Files,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -50,12 +55,12 @@ export default function Navbar() {
     <header className="glass navbar">
       <div className="logo-section">
         <div className="logo-circle">
-          <Brain size={28} />
+          <img src={logo} alt="Cogin logo" />
         </div>
 
         <div>
-          <h2>
-            Cognitive <span>AI</span>
+          <h2 className="brand-name">
+            Cog<span className="accent">in</span>
           </h2>
 
           <p>AI Powered Flashcard Generation</p>
@@ -68,7 +73,7 @@ export default function Navbar() {
           to="/dashboard"
           className={location.pathname === "/dashboard" ? "active" : ""}
         >
-          {/* <Brain size={18} /> */}
+          <LayoutDashboard size={18} />
           Dashboard
         </Link>
 
@@ -76,7 +81,7 @@ export default function Navbar() {
           to="/upload"
           className={location.pathname === "/upload" ? "active" : ""}
         >
-          {/* <UploadCloud size={18} /> */}
+          <UploadCloud size={18} />
           Upload
         </Link>
 
@@ -84,7 +89,7 @@ export default function Navbar() {
           to="/documents"
           className={location.pathname === "/documents" ? "active" : ""}
         >
-          {/* <BookOpen size={18} /> */}
+          <FileText size={18} />
           Documents
         </Link>
       </nav>
@@ -92,7 +97,6 @@ export default function Navbar() {
       {/* Desktop Theme */}
 
       <div className="right-icons desktop-theme">
-
         <div className="profile-wrapper" ref={profileRef}>
           <button
             className="profile-button"
@@ -112,9 +116,9 @@ export default function Navbar() {
                   {user?.name?.charAt(0).toUpperCase()}
                 </div>
 
-                <div>
+                <div className="profile-user-info">
                   <h4>{user?.name}</h4>
-                  <p>{user?.email}</p>
+                  <p className="profile-user-email">{user?.email}</p>
                 </div>
               </div>
 
@@ -161,7 +165,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className={location.pathname === "/dashboard" ? "active" : ""}
           >
-            <Brain size={18} />
+            <LayoutDashboard size={18} />
             Dashboard
           </Link>
 
@@ -179,7 +183,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className={location.pathname === "/documents" ? "active" : ""}
           >
-            <BookOpen size={18} />
+            <FileText size={18} />
             Documents
           </Link>
 

@@ -4,191 +4,309 @@
 
 *,
 *::before,
-*::after{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 
     transition:
-        background-color .25s ease,
-        color .25s ease,
-        border-color .25s ease,
-        box-shadow .25s ease,
-        transform .25s ease;
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
 }
 
-html{
-    scroll-behavior:smooth;
+
+html {
+    scroll-behavior: smooth;
 }
 
-body{
-     font-family:"Inter",sans-serif;
+
+body {
+    font-family: "Inter", sans-serif;
 
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 
     text-rendering: optimizeLegibility;
 
-    background:var(--background);
-    color:var(--text);
+    background: var(--background);
+    color: var(--text);
 
-    min-height:100vh;
+    min-height: 100vh;
 
-    overflow-x:hidden;
+    overflow-x: hidden;
 }
 
-#root{
-    min-height:100vh;
+
+#root {
+    min-height: 100vh;
 }
+
 
 /* ======================================================
    TYPOGRAPHY
 ====================================================== */
 
-a{
-    text-decoration:none;
-    color:inherit;
+a {
+    text-decoration: none;
+    color: inherit;
 }
+
 
 button,
 input,
 textarea,
-select{
-    font-family:inherit;
+select {
+    font-family: inherit;
 }
+
 
 /* ======================================================
    LAYOUT
 ====================================================== */
 
-.container{
-    width:min(1180px,92%);
-    margin-inline:auto;
+.container {
+    width: min(1180px, 92%);
+
+    margin-inline: auto;
 }
 
-.page{
-    animation:pageFade .45s ease;
+
+.page {
+    animation: pageFade 0.45s ease;
 }
+
 
 /* ======================================================
    PAGE ANIMATION
 ====================================================== */
 
-@keyframes pageFade{
+@keyframes pageFade {
 
-    from{
-        opacity:0;
-        transform:translateY(18px);
+    from {
+        opacity: 0;
+        transform: translateY(18px);
     }
 
-    to{
-        opacity:1;
-        transform:translateY(0);
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 
 }
+
 
 /* ======================================================
    SCROLLBAR
 ====================================================== */
 
-::-webkit-scrollbar{
-    width:8px;
+::-webkit-scrollbar {
+    width: 8px;
 }
 
-::-webkit-scrollbar-track{
-    background:var(--surface-2);
+
+::-webkit-scrollbar-track {
+    background: var(--surface-2);
 }
 
-::-webkit-scrollbar-thumb{
-    background:var(--gradient-accent);
-    border-radius:999px;
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-accent);
+
+    border-radius: 999px;
 }
 
-::-webkit-scrollbar-thumb:hover{
-    background:var(--primary);
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
 }
+
 
 /* ======================================================
    COMMON COMPONENTS
 ====================================================== */
 
 .glass {
-  background: var(--glass);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  border-radius: 28px;
+    background: var(--glass);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+    border-radius: 28px;
 }
 
-/* Decoration */
-.background-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  z-index: -1;
-  opacity: 0.45;
+
+/* ======================================================
+   BACKGROUND
+====================================================== */
+
+.app-background {
+    position: relative;
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: var(--background);
 }
+
+
+/* ======================================================
+   DECORATIVE BLOBS
+====================================================== */
+
+.background-blob {
+    position: fixed;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    filter: blur(80px);
+
+    opacity: 0.45;
+
+    pointer-events: none;
+
+    /*
+       IMPORTANT:
+       Keep blobs above the background,
+       but below the application content.
+    */
+    z-index: 0;
+}
+
+
+/* ======================================================
+   PURPLE BLOB
+====================================================== */
 
 .blob-1 {
-  width: 350px;
-  height: 350px;
-  background: #8b5cf6;
-  top: 120px;
-  left: -120px;
+    top: 120px;
+    left: -100px;
+
+    background: #8b5cf6;
+
+    animation:
+        blobFloat 12s ease-in-out infinite;
 }
+
+
+/* ======================================================
+   BLUE BLOB
+====================================================== */
 
 .blob-2 {
-  width: 300px;
-  height: 300px;
-  background: #60a5fa;
-  bottom: 120px;
-  right: 10px;
+    right: -50px;
+    bottom: 100px;
+
+    background: #60a5fa;
+
+    animation:
+        blobFloat 15s ease-in-out infinite reverse;
 }
 
-/* .blob-3 {
-  width: 220px;
-  height: 220px;
-  background: #c084fc;
-  top: 120%;
-  left: 50%;
-} */
+
+/* ======================================================
+   THIRD BLOB
+   Currently disabled
+====================================================== */
+
+/*
+.blob-3 {
+    width: 280px;
+    height: 280px;
+
+    left: 45%;
+    top: 45%;
+
+    background: #ec4899;
+
+    animation:
+        blobFloat 18s ease-in-out infinite;
+}
+*/
+
+
+/* ======================================================
+   APPLICATION CONTENT
+====================================================== */
+
+.app-layout {
+    position: relative;
+
+    z-index: 1;
+
+    min-height: 100vh;
+}
+
+
+/* ======================================================
+   BLOB ANIMATION
+====================================================== */
 
 @keyframes blobFloat {
-  0% {
-    transform: translateY(0px) scale(1);
-  }
 
-  50% {
-    transform: translateY(-25px) scale(1.05);
-  }
+    0% {
+        transform: translateY(0) scale(1);
+    }
 
-  100% {
-    transform: translateY(0px) scale(1);
-  }
+    50% {
+        transform: translateY(-25px) scale(1.05);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
 }
 
-.blob-1 {
-  animation: blobFloat 12s ease-in-out infinite;
+
+/* ======================================================
+   RESPONSIVE BLOBS
+====================================================== */
+
+@media (max-width: 768px) {
+
+    .background-blob {
+        width: 260px;
+        height: 260px;
+
+        filter: blur(70px);
+
+        opacity: 0.35;
+    }
+
+    .blob-1 {
+        top: 100px;
+        left: -120px;
+    }
+
+    .blob-2 {
+        right: -100px;
+        bottom: 80px;
+    }
+
 }
 
-.blob-2 {
-  animation: blobFloat 15s ease-in-out infinite reverse;
-}
 
-/* .blob-3 {
-  animation: blobFloat 18s ease-in-out infinite;
-} */
+@media (max-width: 480px) {
 
-.dot-grid {
-  position: absolute;
+    .background-blob {
+        width: 220px;
+        height: 220px;
 
-  width: 90px;
-  height: 90px;
+        filter: blur(60px);
 
-  background-image: radial-gradient(#d8b4fe 2px, transparent 2px);
+        opacity: 0.3;
+    }
 
-  background-size: 16px 16px;
-
-  opacity: 0.35;
 }

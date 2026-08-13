@@ -5,9 +5,9 @@ export default function QuestionSlider({
   setNumQuestions,
 }) {
   return (
-    <div className="setting-card">
+    <div className="questionNumber-card">
 
-      <div className="setting-title">
+      <div className="questionNumber-title">
         Number of Questions
       </div>
 

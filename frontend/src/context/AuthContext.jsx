@@ -18,10 +18,11 @@ export function AuthProvider({ children }) {
     localStorage.setItem("token", response.token);
 
     const userData = {
-      id: response.id,
-      name: response.name,
-      email: response.email,
-    };
+  id: response.id,
+  name: response.name,
+  email: response.email,
+  createdAt: response.createdAt,
+};
 
     localStorage.setItem(
       "user",
@@ -42,12 +43,13 @@ export function AuthProvider({ children }) {
   };
 
   const value = useMemo(() => ({
-    token,
-    user,
-    login,
-    logout,
-    isAuthenticated: !!token,
-  }), [token, user]);
+  token,
+  user,
+  setUser,
+  login,
+  logout,
+  isAuthenticated: !!token,
+}), [token, user]);
 
   return (
     <AuthContext.Provider value={value}>

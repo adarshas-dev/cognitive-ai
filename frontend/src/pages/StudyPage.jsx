@@ -44,44 +44,30 @@ export default function StudyPage() {
   const nextCard = () => {
     setFlipped(false);
 
-    setCurrentIndex((prev) =>
-      prev < flashcards.length - 1 ? prev + 1 : prev
-    );
+    setCurrentIndex((prev) => (prev < flashcards.length - 1 ? prev + 1 : prev));
   };
 
   const previousCard = () => {
     setFlipped(false);
 
-    setCurrentIndex((prev) =>
-      prev > 0 ? prev - 1 : prev
-    );
+    setCurrentIndex((prev) => (prev > 0 ? prev - 1 : prev));
   };
 
   if (loading) {
     return (
-      <div
-        className="glass"
-        style={{ padding: "2rem", textAlign: "center" }}
-      >
+      <div className="glass" style={{ padding: "2rem", textAlign: "center" }}>
         Loading flashcards...
       </div>
     );
   }
 
   if (error) {
-    return (
-      <div className="glass error-message">
-        ⚠️ {error}
-      </div>
-    );
+    return <div className="glass error-message">⚠️ {error}</div>;
   }
 
   if (flashcards.length === 0) {
     return (
-      <div
-        className="glass"
-        style={{ padding: "2rem", textAlign: "center" }}
-      >
+      <div className="glass" style={{ padding: "2rem", textAlign: "center" }}>
         No flashcards available.
       </div>
     );
@@ -91,11 +77,8 @@ export default function StudyPage() {
 
   return (
     <div className="page">
-
       <div className="study-page">
-
         <div className="study-header">
-
           <div className="study-icon">
             <Layers3 size={34} />
           </div>
@@ -104,37 +87,23 @@ export default function StudyPage() {
             <h1>Study Mode</h1>
             <p>Master your flashcards one by one</p>
           </div>
-
         </div>
 
-        <ProgressBar
-          current={currentIndex + 1}
-          total={flashcards.length}
-        />
+        <ProgressBar current={currentIndex + 1} total={flashcards.length} />
 
         <div className="flashcard-wrapper">
-
           <div
-            className={`flashcard-container ${
-              flipped ? "is-flipped" : ""
-            }`}
+            className={`flashcard-container ${flipped ? "is-flipped" : ""}`}
             onClick={() => setFlipped(!flipped)}
           >
-
             <div className="flashcard-inner">
-
               <div className="flashcard-face flashcard-front">
-
                 <div className="card-top">
-                  <span className="card-badge">
-                    📘 QUESTION
-                  </span>
+                  <span className="card-badge">QUESTION</span>
                 </div>
 
                 <div className="card-content">
-                  <h2 className="card-title">
-                    {card.question}
-                  </h2>
+                  <h2 className="card-title">{card.question}</h2>
                 </div>
 
                 <div className="card-bottom">
@@ -142,39 +111,26 @@ export default function StudyPage() {
                     Click anywhere to reveal the answer
                   </p>
                 </div>
-
               </div>
 
               <div className="flashcard-face flashcard-back">
-
                 <div className="card-top">
-                  <span className="card-badge answer">
-                    ✅ ANSWER
-                  </span>
+                  <span className="card-badge answer">ANSWER</span>
                 </div>
 
                 <div className="card-content">
-                  <h2 className="card-title">
-                    {card.answer}
-                  </h2>
+                  <h2 className="card-title">{card.answer}</h2>
                 </div>
 
                 <div className="card-bottom">
-                  <p className="flip-text">
-                    Click anywhere to go back
-                  </p>
+                  <p className="flip-text">Click anywhere to go back</p>
                 </div>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
 
         <div className="card-navigation">
-
           <button
             className="nav-button"
             onClick={previousCard}
@@ -192,19 +148,22 @@ export default function StudyPage() {
             Flip Card
           </button>
 
-          <button
-            className="nav-button"
-            onClick={nextCard}
-            disabled={currentIndex === flashcards.length - 1}
-          >
-            Next
-            <ArrowRight size={18} />
-          </button>
-
+          {currentIndex === flashcards.length - 1 ? (
+            <button
+              className="nav-button primary"
+              onClick={() => navigate(`/quiz/${documentId}`)}
+            >
+              Start Quiz
+              <ArrowRight size={18} />
+            </button>
+          ) : (
+            <button className="nav-button" onClick={nextCard}>
+              Next
+              <ArrowRight size={18} />
+            </button>
+          )}
         </div>
-
       </div>
-
     </div>
   );
 }

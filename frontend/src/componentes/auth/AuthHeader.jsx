@@ -1,4 +1,4 @@
-import { Brain } from "lucide-react";
+import logo from "../../assets/cogin-logo.png";
 
 export default function AuthHeader({
   title,
@@ -8,7 +8,7 @@ export default function AuthHeader({
     <div className="auth-header">
 
       <div className="auth-logo">
-        <Brain size={42} />
+        <img src={logo} alt="Cogin logo" />
       </div>
 
       <h1 className="auth-title">

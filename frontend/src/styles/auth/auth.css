@@ -26,8 +26,8 @@
 =================================================== */
 
 .auth-logo {
-  width: 90px;
-  height: 90px;
+  width: 64px;
+  height: 64px;
 
   margin: 0 auto 2rem;
 
@@ -35,14 +35,16 @@
   justify-content: center;
   align-items: center;
 
-  border-radius: 50%;
-
-  background: var(--gradient-accent);
-
-  color: white;
-
-  box-shadow: var(--shadow);
+  border-radius: 18px; 
+  overflow: hidden;
 }
+
+.auth-logo img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
 
 /* ===================================================
    TITLES
@@ -182,23 +184,26 @@
 
 }
 
-/* ===================================================
-   PASSWORD
-=================================================== */
+/* ==========================================
+   PASSWORD INPUT
+========================================== */
 
 .password-wrapper {
   position: relative;
+  width: 100%;
 }
 
 .password-wrapper .auth-input {
+  width: 100%;
   padding-right: 56px;
 }
 
+/* Eye button stays attached to the input */
 .password-toggle {
   position: absolute;
 
-  top: 50%;
-  right: 16px;
+  top: 29px;
+  right: 12px;
 
   transform: translateY(-50%);
 
@@ -209,18 +214,79 @@
   justify-content: center;
   align-items: center;
 
+  padding: 0;
+
   border: none;
   background: transparent;
 
   color: var(--text-secondary);
 
   cursor: pointer;
+
+  z-index: 2;
 }
 
 .password-toggle:hover {
   color: var(--primary);
 }
 
+
+/* ==========================================
+   PASSWORD REQUIREMENTS
+========================================== */
+
+.password-requirements {
+  margin-top: 0.65rem;
+  padding: 0.75rem 0.9rem;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem 1rem;
+
+  border-radius: 12px;
+
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+
+  text-align: left;
+}
+
+.password-requirement {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  font-size: 0.78rem;
+  font-weight: 500;
+
+  color: var(--text-muted);
+
+  transition: var(--transition);
+}
+
+.password-requirement.valid {
+  color: var(--success);
+}
+
+.password-requirement.invalid {
+  color: var(--text-muted);
+}
+
+.password-requirement svg {
+  flex-shrink: 0;
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .password-requirements {
+    grid-template-columns: 1fr;
+  }
+}
 /* ===================================================
    BUTTON
 =================================================== */

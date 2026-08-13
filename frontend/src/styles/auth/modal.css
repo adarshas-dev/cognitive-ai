@@ -90,26 +90,6 @@
     margin-bottom:1.5rem;
 }
 
-.auth-logo{
-
-    width:72px;
-    height:72px;
-
-    margin:0 auto 1.25rem;
-
-    border-radius:50%;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    background:var(--gradient-accent);
-
-    color:white;
-
-    box-shadow:0 0 35px rgba(124,58,237,.45);
-
-}
 
 .auth-header h1{
 
