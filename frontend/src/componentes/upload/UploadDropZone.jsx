@@ -9,20 +9,36 @@ export default function UploadDropZone({
   handleDrop,
   setFile,
 }) {
+
+  const handleFileChange = (e) => {
+    const selectedFile = e.target.files?.[0];
+
+    if (!selectedFile) return;
+
+    if (selectedFile.type !== "application/pdf") {
+      return;
+    }
+
+    setFile(selectedFile);
+  };
+
   return (
     <div
       className={`drop-zone ${isDragging ? "dragging" : ""}`}
-      onClick={() => document.getElementById("file-upload").click()}
+      onClick={() =>
+        document.getElementById("file-upload")?.click()
+      }
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
     >
+
       <input
         id="file-upload"
         hidden
         type="file"
         accept="application/pdf"
-        onChange={(e) => setFile(e.target.files[0])}
+        onChange={handleFileChange}
       />
 
       {!file ? (
@@ -35,7 +51,9 @@ export default function UploadDropZone({
 
           <p>or click to browse your files</p>
 
-          <small>Supports PDF • Max 250 MB</small>
+          <small>
+            Supports PDF • Max 250 MB
+          </small>
         </>
       ) : (
         <>
@@ -45,9 +63,12 @@ export default function UploadDropZone({
 
           <h3>{file.name}</h3>
 
-          <p>Ready to generate flashcards</p>
+          <p>
+            Ready to generate flashcards
+          </p>
         </>
       )}
+
     </div>
   );
 }

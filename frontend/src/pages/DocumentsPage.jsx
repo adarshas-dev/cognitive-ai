@@ -2,7 +2,7 @@ import RecentDocuments from "../componentes/dashboard/RecentDocuments";
 
 export default function DocumentsPage() {
   return (
-    <div className="page">
+    <div className="page content-page">
 
       <div className="documents-page-header">
 

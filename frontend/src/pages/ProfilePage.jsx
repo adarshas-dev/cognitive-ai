@@ -81,7 +81,7 @@ export default function ProfilePage() {
 };
 
   return (
-    <div className="page profile-container">
+    <div className="page profile-container content-page">
 
       <div className="profile-header">
         <h1>My Profile</h1>

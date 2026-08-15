@@ -77,7 +77,7 @@ export default function StudyPage() {
 
   return (
     <div className="page">
-      <div className="study-page">
+      <div className="study-page content-page">
         <div className="study-header">
           <div className="study-icon">
             <Layers3 size={34} />

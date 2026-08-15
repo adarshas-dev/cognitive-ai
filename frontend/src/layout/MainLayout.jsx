@@ -1,28 +1,51 @@
+import { useState } from "react";
 import { Outlet } from "react-router-dom";
 
-import Navbar from "../componentes/common/Navbar";
+import Sidebar from "../componentes/common/Sidebar";
+import DashboardTopbar from "../componentes/common/DashboardTopbar";
 import Footer from "../componentes/common/Footer";
 
 export default function MainLayout() {
+
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
     <div className="app-background">
-      {/* Decorative Background */}
+
+      {/* Background blobs */}
+
       <div className="background-blob blob-1"></div>
       <div className="background-blob blob-2"></div>
-      <div className="background-blob blob-3"></div>
-{/* 
-      <div className="dot-grid dots-left"></div>
-      <div className="dot-grid dots-right"></div> */}
 
-      <div className="app-layout">
-      <Navbar />
 
-      <main className="app-content">
-        <Outlet />
-      </main>
+      <div className="app-shell">
 
-      <Footer />
-    </div>
+        <Sidebar
+          mobileOpen={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+        />
+
+
+        <div className="app-main">
+
+          <DashboardTopbar
+            onMenuClick={() =>
+              setSidebarOpen(true)
+            }
+          />
+
+
+          <main className="app-content">
+            <Outlet />
+          </main>
+
+
+          {/* <Footer /> */}
+
+        </div>
+
+      </div>
+
     </div>
   );
 }

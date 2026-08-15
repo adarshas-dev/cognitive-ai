@@ -7,10 +7,7 @@ import PasswordInput from "./PasswordInput";
 import { login } from "../../api/authApi";
 import { useAuth } from "../../context/AuthContext";
 
-export default function LoginForm({
-  onSuccess,
-  redirect = true,
-}) {
+export default function LoginForm({ onSuccess, redirect = true }) {
   const navigate = useNavigate();
   const { login: saveLogin } = useAuth();
 
@@ -47,12 +44,8 @@ export default function LoginForm({
       if (redirect) {
         navigate("/dashboard");
       }
-
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        "Invalid email or password."
-      );
+      setError(err.response?.data?.message || "Invalid email or password.");
     } finally {
       setLoading(false);
     }
@@ -60,7 +53,6 @@ export default function LoginForm({
 
   return (
     <form className="auth-form" onSubmit={handleSubmit}>
-
       <AuthInput
         type="email"
         name="email"
@@ -75,19 +67,15 @@ export default function LoginForm({
         onChange={handleChange}
       />
 
-      {error && (
-        <p className="error-message">
-          {error}
-        </p>
-      )}
+      <div className="forgot-password-row">
+        <Link to="/forgot-password">Forgot password?</Link>
+      </div>
 
-      <button
-        className="btn btn-primary auth-button"
-        disabled={loading}
-      >
+      {error && <p className="error-message">{error}</p>}
+
+      <button className="btn btn-primary auth-button" disabled={loading}>
         {loading ? "Signing In..." : "Login"}
       </button>
-
     </form>
   );
 }

@@ -14,7 +14,6 @@ import QuizPage from "./pages/QuizPage";
 import { useTheme } from "./context/ThemeContext";
 
 import Footer from "./componentes/common/Footer";
-import Navbar from "./componentes/common/Navbar";
 import MainLayout from "./layout/MainLayout";
 import DashboardPage from "./pages/DashboardPage";
 import DocumentsPage from "./pages/DocumentsPage";
@@ -28,6 +27,11 @@ import AuthLayout from "./layout/AuthLayout";
 import ProfilePage from "./pages/ProfilePage";
 import SettingsPage from "./pages/SettingsPage";
 import VerifyEmailPage from "./pages/VerifyEmailPage";
+import FlashcardsPage from "./pages/FlashcardsPage";
+import QuizzesPage from "./pages/QuizzesPage";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
+import VerifyResetOtpPage from "./pages/VerifyResetOtpPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 
 function App() {
   return (
@@ -63,6 +67,13 @@ function App() {
               </PublicRoute>
             }
           />
+
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+
+          <Route path="/verify-reset-otp" element={<VerifyResetOtpPage />} />
+
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+
         </Route>
 
         <Route path="/verify-email" element={<VerifyEmailPage />} />
@@ -86,7 +97,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-
           <Route
             path="/settings"
             element={
@@ -95,15 +105,12 @@ function App() {
               </ProtectedRoute>
             }
           />
-
           <Route path="/dashboard" element={<DashboardPage />} />
-
           <Route path="/upload" element={<UploadPage />} />
-
           <Route path="/documents" element={<DocumentsPage />} />
-
+          <Route path="/flashcards" element={<FlashcardsPage />} />\
+          <Route path="/quizzes" element={<QuizzesPage />} />
           <Route path="/study/:documentId" element={<StudyPage />} />
-
           <Route path="/quiz/:documentId" element={<QuizPage />} />
         </Route>
 

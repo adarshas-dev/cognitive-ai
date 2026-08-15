@@ -9,5 +9,6 @@ public class UploadResponse {
 
     private Long documentId;
     private String fileName;
+    private int flashcardCount;
     private String message;
 }

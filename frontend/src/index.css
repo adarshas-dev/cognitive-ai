@@ -5,11 +5,11 @@
 
 @import "./styles/components/forms.css";
 @import "./styles/components/buttons.css";
-@import "./styles/components/navbar.css";
 @import "./styles/components/footer.css";
 @import "./styles/components/loading.css";
 @import "./styles/components/layout.css";
 @import "./styles/components/logo.css";
+@import "./styles/components/publicNavbar.css";
 
 @import "./styles/dashboard/dashboard.css";
 @import "./styles/dashboard/stats.css";
@@ -18,19 +18,20 @@
 @import "./styles/dashboard/documents.css";
 @import "./styles/dashboard/profile.css";
 @import "./styles/dashboard/settingsPage.css";
+@import "./styles/dashboard/dashboardMiddle.css";
+@import "./styles/dashboard/dashboardSidebar.css";
+@import "./styles/dashboard/dashboardTopbar.css";
 
-@import "./styles/upload/generate-btn.css";
-@import "./styles/upload/upload-hero.css";
-@import "./styles/upload/dropzone.css";
-@import "./styles/upload/settings.css";
-@import "./styles/upload/features.css";
+@import "./styles/upload/upload.css";
 
+@import "./styles/flashcards/flashcardPage.css";
 @import "./styles/flashcards/flashcard.css";
 @import "./styles/flashcards/study.css";
 @import "./styles/flashcards/progress.css";
 
 @import "./styles/quiz/quiz.css";
 @import "./styles/quiz/quiz-result.css";
+@import "./styles/quiz/quizzesPage.css";
 
 @import "./styles/auth/auth.css";
 @import "./styles/auth/modal.css";

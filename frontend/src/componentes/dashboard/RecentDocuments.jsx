@@ -1,143 +1,143 @@
-import { useEffect, useState } from "react";
-import { getMyDocuments, deleteDocument } from "../../api/documentApi";
-import DocumentCard from "./DocumentCard";
-import { Search } from "lucide-react";
+  import { useEffect, useState } from "react";
+  import { getMyDocuments, deleteDocument } from "../../api/documentApi";
+  import DocumentCard from "./DocumentCard";
+  import { Search } from "lucide-react";
 
-export default function RecentDocuments() {
+  export default function RecentDocuments() {
 
-  const [documents, setDocuments] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
+    const [documents, setDocuments] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [search, setSearch] = useState("");
 
-  useEffect(() => {
-    loadDocuments();
-  }, []);
+    useEffect(() => {
+      loadDocuments();
+    }, []);
 
-  async function loadDocuments() {
-    try {
-      const res = await getMyDocuments();
-      setDocuments(res.data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
+    async function loadDocuments() {
+      try {
+        const res = await getMyDocuments();
+        setDocuments(res.data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
     }
-  }
 
-  async function handleDelete(id) {
+    async function handleDelete(id) {
 
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this document?"
-    );
-
-    if (!confirmed) return;
-
-    try {
-      await deleteDocument(id);
-
-      setDocuments((prev) =>
-        prev.filter((doc) => doc.id !== id)
+      const confirmed = window.confirm(
+        "Are you sure you want to delete this document?"
       );
 
-    } catch (err) {
-      console.error(err);
-      alert("Failed to delete document.");
-    }
-  }
+      if (!confirmed) return;
 
-  if (loading) {
+      try {
+        await deleteDocument(id);
+
+        setDocuments((prev) =>
+          prev.filter((doc) => doc.id !== id)
+        );
+
+      } catch (err) {
+        console.error(err);
+        alert("Failed to delete document.");
+      }
+    }
+
+    if (loading) {
+      return (
+        <section className="documents-section">
+          <div className="documents-loading">
+            Loading documents...
+          </div>
+        </section>
+      );
+    }
+
+    const filteredDocuments = documents.filter((doc) =>
+      doc.fileName
+        .toLowerCase()
+        .includes(search.toLowerCase())
+    );
+
     return (
       <section className="documents-section">
-        <div className="documents-loading">
-          Loading documents...
-        </div>
-      </section>
-    );
-  }
 
-  const filteredDocuments = documents.filter((doc) =>
-    doc.fileName
-      .toLowerCase()
-      .includes(search.toLowerCase())
-  );
+        {/* ==================================================
+            SECTION HEADER
+        ================================================== */}
 
-  return (
-    <section className="documents-section">
+        <div className="documents-header">
 
-      {/* ==================================================
-          SECTION HEADER
-      ================================================== */}
+          <div className="documents-section-title">
 
-      <div className="documents-header">
+            <h2>Uploaded Documents</h2>
 
-        <div className="documents-section-title">
+            <span className="documents-count">
+              {filteredDocuments.length}{" "}
+              {filteredDocuments.length === 1
+                ? "document"
+                : "documents"}
+            </span>
 
-          <h2>Uploaded Documents</h2>
+          </div>
 
-          <span className="documents-count">
-            {filteredDocuments.length}{" "}
-            {filteredDocuments.length === 1
-              ? "document"
-              : "documents"}
-          </span>
+
+          {/* ==================================================
+              SEARCH
+          ================================================== */}
+
+          <div className="search-box">
+
+            <Search size={18} />
+
+            <input
+              type="text"
+              placeholder="Search documents..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+
+          </div>
 
         </div>
 
 
         {/* ==================================================
-            SEARCH
+            DOCUMENT LIST
         ================================================== */}
 
-        <div className="search-box">
+        {filteredDocuments.length === 0 ? (
 
-          <Search size={18} />
+          <div className="empty-state glass">
 
-          <input
-            type="text"
-            placeholder="Search documents..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+            <h3>No matching documents</h3>
 
-        </div>
+            <p>
+              Try another search or upload a new document.
+            </p>
 
-      </div>
+          </div>
 
+        ) : (
 
-      {/* ==================================================
-          DOCUMENT LIST
-      ================================================== */}
+          <div className="documents-grid">
 
-      {filteredDocuments.length === 0 ? (
+            {filteredDocuments.map((doc) => (
 
-        <div className="empty-state glass">
+              <DocumentCard
+                key={doc.id}
+                document={doc}
+                onDelete={handleDelete}
+              />
 
-          <h3>No matching documents</h3>
+            ))}
 
-          <p>
-            Try another search or upload a new document.
-          </p>
+          </div>
 
-        </div>
+        )}
 
-      ) : (
-
-        <div className="documents-grid">
-
-          {filteredDocuments.map((doc) => (
-
-            <DocumentCard
-              key={doc.id}
-              document={doc}
-              onDelete={handleDelete}
-            />
-
-          ))}
-
-        </div>
-
-      )}
-
-    </section>
-  );
-}
+      </section>
+    );
+  }

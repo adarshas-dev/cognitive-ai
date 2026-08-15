@@ -349,3 +349,55 @@
   }
 
 }
+
+/* ======================================================
+   FORGOT PASSWORD
+====================================================== */
+
+.forgot-password-row {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: -4px;
+}
+
+.forgot-password-row a {
+    color: var(--primary);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.forgot-password-row a:hover {
+    color: var(--accent);
+}
+
+
+/* ======================================================
+   RESET OTP
+====================================================== */
+
+.reset-otp-icon {
+    width: 54px;
+    height: 54px;
+
+    margin: 0 auto 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    background: color-mix(
+        in srgb,
+        var(--primary) 10%,
+        var(--surface)
+    );
+
+    color: var(--primary);
+}

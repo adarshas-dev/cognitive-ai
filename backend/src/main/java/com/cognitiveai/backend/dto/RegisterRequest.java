@@ -15,6 +15,10 @@ public class RegisterRequest {
     private String email;
 
     @NotBlank(message = "Password is required")
+    @jakarta.validation.constraints.Pattern(
+            regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$",
+            message = "Password must be at least 8 characters and contain one uppercase letter, one lowercase letter, and one number"
+    )
     private String password;
 
 }

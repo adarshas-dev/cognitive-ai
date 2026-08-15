@@ -7,7 +7,7 @@ export default function SettingsPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="page">
+    <div className="page content-page">
 
       {/* ==========================
           PAGE HEADER

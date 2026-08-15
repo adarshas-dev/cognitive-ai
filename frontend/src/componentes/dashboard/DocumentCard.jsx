@@ -1,4 +1,4 @@
-import { FileText, BookOpen, BrainCircuit, Trash2 } from "lucide-react";
+import { FileText, BookOpen, BrainCircuit, Trash2, ClipboardCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export default function DocumentCard({ document, onDelete }) {
@@ -34,7 +34,7 @@ export default function DocumentCard({ document, onDelete }) {
           className="btn btn-outline"
           onClick={() => navigate(`/quiz/${document.id}`)}
         >
-          <BrainCircuit size={18} />
+          <ClipboardCheck size={18} />
           Quiz
         </button>
 

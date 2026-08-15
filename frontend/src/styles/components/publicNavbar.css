@@ -1,0 +1,284 @@
+/* ======================================================
+   PUBLIC NAVBAR
+====================================================== */
+
+.navbar {
+    width: 100%;
+
+    min-height: 86px;
+
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* Transparent */
+    background: transparent;
+
+    /* Remove underline */
+    border-bottom: none;
+
+    position: relative;
+
+    z-index: 100;
+}
+
+
+/* ======================================================
+   LOGO SECTION
+====================================================== */
+
+.logo-section {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+
+/* ======================================================
+   LOGO
+====================================================== */
+
+.logo-circle {
+    width: 70px;
+    height: 70px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-circle img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* ======================================================
+   BRAND
+====================================================== */
+
+.brand-name {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 40px;
+    line-height: 1;
+
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+}
+
+.brand-name .accent {
+    color: var(--primary);
+}
+
+.logo-section p {
+    margin: 7px 0 0;
+
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+
+/* ======================================================
+   RIGHT SIDE
+====================================================== */
+
+.right-icons {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* ======================================================
+   NAVBAR BUTTONS
+====================================================== */
+
+.navbar .btn {
+    min-height: 48px;
+
+    padding: 0 27px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    box-sizing: border-box;
+}
+
+
+/* ======================================================
+   LOGIN
+====================================================== */
+
+.navbar .btn-outline {
+    color: var(--primary);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+}
+
+.navbar .btn-outline:hover {
+    background: color-mix(
+        in srgb,
+        var(--primary) 8%,
+        var(--surface)
+    );
+
+    border-color: var(--primary);
+
+    transform: translateY(-1px);
+}
+
+
+/* ======================================================
+   GET STARTED
+====================================================== */
+
+/* .navbar .btn-primary {
+    color: #ffffff;
+
+    background: var(--gradient-accent);
+
+    border: 1px solid transparent;
+
+    box-shadow: var(--shadow-sm);
+} */
+
+.navbar .btn-primary:hover {
+    transform: translateY(-1px);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* ======================================================
+   FOCUS ACCESSIBILITY
+====================================================== */
+
+.navbar .btn:focus-visible {
+    outline: 3px solid color-mix(
+        in srgb,
+        var(--primary) 25%,
+        transparent
+    );
+
+    outline-offset: 3px;
+}
+
+
+/* ======================================================
+   MOBILE
+====================================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 72px;
+
+        padding: 0 20px;
+    }
+
+    .logo-circle {
+        width: 52px;
+        height: 52px;
+    }
+
+    .logo-section {
+        gap: 10px;
+    }
+
+    .brand-name {
+        font-size: 27px;
+
+        letter-spacing: -1px;
+    }
+
+    .logo-section p {
+        margin-top: 4px;
+
+        font-size: 11px;
+    }
+
+    .navbar .btn {
+        min-height: 42px;
+
+        padding: 0 16px;
+
+        font-size: 13px;
+
+        border-radius: 11px;
+    }
+
+    .right-icons {
+        gap: 6px;
+    }
+}
+
+
+/* ======================================================
+   SMALL MOBILE
+====================================================== */
+
+@media (max-width: 520px) {
+
+    .navbar {
+        padding: 0 14px;
+    }
+
+    .logo-section p {
+        display: none;
+    }
+
+    .brand-name {
+        font-size: 24px;
+    }
+
+    .logo-circle {
+        width: 46px;
+        height: 46px;
+    }
+
+    .navbar .btn {
+        min-height: 40px;
+
+        padding: 0 13px;
+
+        font-size: 12px;
+    }
+}

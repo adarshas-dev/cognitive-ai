@@ -37,6 +37,28 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
+    @Column(nullable = false)
+    @Builder.Default
+    private boolean emailVerified = false;
+
+    @Column
+    private String verificationOtp;
+
+    @Column
+    private LocalDateTime verificationOtpExpiry;
+
+    @Column
+    private String passwordResetOtp;
+
+    @Column
+    private LocalDateTime passwordResetOtpExpiry;
+
+    @Column
+    private String passwordResetToken;
+
+    @Column
+    private LocalDateTime passwordResetTokenExpiry;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
