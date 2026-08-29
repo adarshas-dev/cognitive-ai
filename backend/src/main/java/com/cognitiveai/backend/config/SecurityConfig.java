@@ -66,7 +66,7 @@ public class SecurityConfig {
 
         configuration.setAllowedOrigins(List.of(
                 "http://localhost:5173",
-                "https://celebrated-kheer-0256bb.netlify.app"
+                "https://coginai.netlify.app"
         ));
 
         configuration.setAllowedMethods(List.of(
